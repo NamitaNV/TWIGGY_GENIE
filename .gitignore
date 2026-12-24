@@ -1,0 +1,7 @@
+node_modules/
+web/node_modules/
+twiggy.sqlite
+twiggy.sqlite-*
+*.log
+.env
+.DS_Store

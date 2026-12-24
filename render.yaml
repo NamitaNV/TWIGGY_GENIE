@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: twiggy-genie
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    envVars:
+      - key: PORT
+        value: "3000"
+      - key: PUBLIC_BASE_URL
+        sync: false # set to your public Render URL, e.g. https://twiggy-genie.onrender.com
+      - key: TWIGGY_TOKEN_SECRET
+        generateValue: true
+      - key: TWIGGY_CONFIRMATION_SECRET
+        generateValue: true
+      - key: TWIGGY_DB_PATH
+        value: /app/db/twiggy.sqlite
+    disk:
+      name: twiggy-data
+      mountPath: /app/db
+      sizeGB: 1
