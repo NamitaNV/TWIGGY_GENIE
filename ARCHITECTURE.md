@@ -138,7 +138,7 @@ For each of the 40 intents in `data/intents.json`:
 
 ## Trade-offs
 
-- **Deterministic planner instead of free-form tool-calling LLM**: guarantees 0 constraint violations, ~45 ms latency, $0 eval cost, and reproducible tests. An optional LLM can be enabled purely for phrasing; it can never invent a tool call or bypass guardrails.
+- **Deterministic planner instead of free-form tool-calling LLM**: guarantees 0 constraint violations, ~43 ms latency, $0 eval cost, and reproducible tests. An optional LLM can be enabled purely for phrasing; it can never invent a tool call or bypass guardrails.
 - **Stateless MCP Streamable HTTP**: bearer token on every request means no server-side MCP sessions to coordinate, and Genie's own client is indistinguishable from an external client.
 - **In-process event bus and simulator timers**: appropriate for a single-node deployment with a persistent SQLite disk; multi-instance scaling would move the event bus to Redis/pub-sub and the simulator to a job queue.
 - **JSON token/signing secrets with dev defaults**: set `TWIGGY_TOKEN_SECRET` and `TWIGGY_CONFIRMATION_SECRET` in production.

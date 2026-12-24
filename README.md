@@ -151,9 +151,9 @@ Latest run (`eval/results.json`, 40/40 intents, 2026-12-24):
 | Task success | **40 / 40 (100%)** |
 | Constraint violations | **0** |
 | Avg tool calls / turn | **9.03** |
-| Avg latency | **45 ms** |
+| Avg latency | **43 ms** |
 | Total cost | **$0.00** (deterministic planner; no LLM key) |
-| Wall clock | **3.9 s** |
+| Wall clock | **3.7 s** |
 
 Metrics are computed per intent over the full turn: `task_success` requires either a valid cart preview with a signed confirmation id, a correct clarifying question, or a guardrail-safe refusal/alternative with zero violations. `avg_latency_ms` is the mean per-turn processing time; `total_cost_usd` sums optional LLM token costs (zero without `LLM_API_KEY`).
 
