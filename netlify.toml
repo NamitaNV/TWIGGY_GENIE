@@ -1,5 +1,5 @@
 [build]
-  command = "npm run build:web"
+  command = "npm --prefix web ci && npm --prefix web run build"
   publish = "web/dist"
 
 [[redirects]]

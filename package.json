@@ -7,7 +7,7 @@
   "scripts": {
     "start": "node src/server.js",
     "dev": "node --watch src/server.js",
-    "build:web": "node \"C:\\Program Files\\nodejs\\node_modules\\npm\\bin\\npm-cli.js\" --prefix web run build",
+    "build:web": "npm --prefix web run build",
     "eval": "node eval/run_eval.mjs",
     "test": "node --test tests/*.test.mjs"
   },
