@@ -16,8 +16,10 @@ const SUGGESTIONS = [
 
 const inr = (n) => `₹${Math.round(n || 0)}`;
 
+const API_BASE = (import.meta.env.VITE_API_BASE || '').replace(/\/$/, '');
+
 async function api(path, { method = 'GET', token, body } = {}) {
-  const res = await fetch(path, {
+  const res = await fetch(`${API_BASE}${path}`, {
     method,
     headers: { ...(token ? { Authorization: `Bearer ${token}` } : {}), ...(body ? { 'Content-Type': 'application/json' } : {}) },
     body: body ? JSON.stringify(body) : undefined,
@@ -250,7 +252,7 @@ export default function App() {
   // G3: live order status pushed from the order simulator into the chat.
   useEffect(() => {
     if (!token) return;
-    const es = new EventSource(`/api/events?token=${encodeURIComponent(token)}`);
+    const es = new EventSource(`${API_BASE}/api/events?token=${encodeURIComponent(token)}`);
     es.addEventListener('order_update', (ev) => {
       const order = JSON.parse(ev.data);
       setLiveOrder(order);
@@ -292,7 +294,7 @@ export default function App() {
     setMessages((prev) => [...prev, { role: 'user', text }, { role: 'assistant', text: '', calls: [], streaming: true }]);
 
     try {
-      const res = await fetch('/api/genie/chat', {
+      const res = await fetch(`${API_BASE}/api/genie/chat`, {
         method: 'POST',
         headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
         body: JSON.stringify({ message: text, session_id: sessionId.current }),
